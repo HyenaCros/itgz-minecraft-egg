@@ -1,0 +1,449 @@
+{
+    "_comment": "Derived from TrueNAS Minecraft community app 1.15.41; custom Wings-compatible image required.",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-16T18:17:04.887987+00:00",
+    "name": "Minecraft Java (itzg / TrueNAS)",
+    "author": "admin@example.com",
+    "description": "Minecraft Java using itzg startup scripts and TrueNAS-derived configuration. Requires companion custom image.",
+    "features": [
+        "java_version",
+        "pid_limit"
+    ],
+    "docker_images": {
+        "Java 8": "ghcr.io/your-namespace/ptero-itzg-minecraft:java8",
+        "Java 11": "ghcr.io/your-namespace/ptero-itzg-minecraft:java11",
+        "Java 17": "ghcr.io/your-namespace/ptero-itzg-minecraft:java17",
+        "Java 21": "ghcr.io/your-namespace/ptero-itzg-minecraft:java21",
+        "Java 25": "ghcr.io/your-namespace/ptero-itzg-minecraft:java25"
+    },
+    "file_denylist": [],
+    "startup": "/usr/local/bin/ptero-start",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\": \")! For help, type\"}",
+        "logs": "{}",
+        "stop": "stop"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -e\nmkdir -p /mnt/server\necho \"Minecraft will be installed on first startup by itzg.\"",
+            "container": "ghcr.io/pterodactyl/installers:debian",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "EULA",
+            "description": "The EULA for Minecraft",
+            "env_variable": "EULA",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Type",
+            "description": "The type of Minecraft server to run. \nDepending on the type you select, you might need\nto add additional environment variables.",
+            "env_variable": "TYPE",
+            "default_value": "VANILLA",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:VANILLA,SPIGOT,BUKKIT,PAPER,FOLIA,FABRIC,FORGE,NEOFORGE,AUTO_CURSEFORGE,MODRINTH,FTBA,PUFFERFISH,PURPUR,QUILT,MAGMA,MAGMA_MAINTAINED,KETTING,MOHIST,CATSERVER,SPONGEVANILLA,LIMBO,CRUCIBLE,CUSTOM",
+            "field_type": "text"
+        },
+        {
+            "name": "Version",
+            "description": "The minecraft version.",
+            "env_variable": "VERSION",
+            "default_value": "LATEST",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Game Mode",
+            "description": "The game mode of the Minecraft server.",
+            "env_variable": "MODE",
+            "default_value": "survival",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:survival,creative,adventure,spectator",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Name",
+            "description": "The name of the Minecraft server.",
+            "env_variable": "SERVER_NAME",
+            "default_value": "Minecraft Server",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Difficulty",
+            "description": "The difficulty of the Minecraft server.",
+            "env_variable": "DIFFICULTY",
+            "default_value": "easy",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:peaceful,easy,normal,hard",
+            "field_type": "text"
+        },
+        {
+            "name": "Seed",
+            "description": "The seed for the Minecraft server. \nOnly applies when the world is generated.",
+            "env_variable": "SEED",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Level Type",
+            "description": "The level type of the Minecraft server. \nOnly applies when the world is generated.",
+            "env_variable": "LEVEL_TYPE",
+            "default_value": "minecraft:default",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:minecraft:default,minecraft:flat,minecraft:large_biomes,minecraft:amplified,minecraft:single_biome_surface,buffet,customized",
+            "field_type": "text"
+        },
+        {
+            "name": "Message of the Day",
+            "description": "The message of the day for the Minecraft server.",
+            "env_variable": "MOTD",
+            "default_value": "Welcome to Minecraft!",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Auto-Pause",
+            "description": "Enable auto-pause for the Minecraft server.",
+            "env_variable": "ENABLE_AUTO_PAUSE",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable RCON",
+            "description": "Enable RCON for the Minecraft server. \nIt is recommended to keep this enabled, as it helps to\nshut down the minecraft server gracefully. RCON is disabled by default; console stop uses stdin.",
+            "env_variable": "ENABLE_RCON",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Max Players",
+            "description": "The maximum number of players that can join the server.",
+            "env_variable": "MAX_PLAYERS",
+            "default_value": "20",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:1",
+            "field_type": "text"
+        },
+        {
+            "name": "Max World Size",
+            "description": "The maximum possible size in blocks, expressed as a radius.",
+            "env_variable": "MAX_WORLD_SIZE",
+            "default_value": "10000",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:1",
+            "field_type": "text"
+        },
+        {
+            "name": "Allow Nether",
+            "description": "Allows players to travel to the Nether.",
+            "env_variable": "ALLOW_NETHER",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Enable Command Block",
+            "description": "Enables the command blocks.",
+            "env_variable": "ENABLE_COMMAND_BLOCK",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Force Game Mode",
+            "description": "Force players to join in the default game mode.",
+            "env_variable": "FORCE_GAME_MODE",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Generate Structures",
+            "description": "Defines whether structures (such as villages) will be generated.",
+            "env_variable": "GENERATE_STRUCTURES",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Hardcore",
+            "description": "If set to true, players will be set to spectator mode if they die.",
+            "env_variable": "HARDCORE",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Spawn Animals",
+            "description": "Determines if animals will be able to spawn.",
+            "env_variable": "SPAWN_ANIMALS",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Spawn NPCs",
+            "description": "Determines if villagers will be spawned.",
+            "env_variable": "SPAWN_NPCS",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Spawn Monsters",
+            "description": "Determines if monsters will be spawned.",
+            "env_variable": "SPAWN_MONSTERS",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Spawn Protection",
+            "description": "The radius of the spawn protection.",
+            "env_variable": "SPAWN_PROTECTION",
+            "default_value": "16",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:0",
+            "field_type": "text"
+        },
+        {
+            "name": "PVP",
+            "description": "Determines if PVP will be enabled.",
+            "env_variable": "PVP",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Allow Flight",
+            "description": "Allows users to use flight on your server while in Survival mode,\nif they have a mod that provides flight installed.",
+            "env_variable": "ALLOW_FLIGHT",
+            "default_value": "FALSE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "View Distance",
+            "description": "Sets the amount of world data the server sends the client,\nmeasured in chunks in each direction of the player (radius, not diameter).\nIt determines the server-side viewing distance.",
+            "env_variable": "VIEW_DISTANCE",
+            "default_value": "10",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:3|max:32",
+            "field_type": "text"
+        },
+        {
+            "name": "Online Mode",
+            "description": "If set to true, the server will attempt to authenticate clients\nconnecting to it with the Minecraft account database.",
+            "env_variable": "ONLINE_MODE",
+            "default_value": "TRUE",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|in:TRUE,FALSE",
+            "field_type": "text"
+        },
+        {
+            "name": "Max Tick Time",
+            "description": "The maximum number of milliseconds a single tick may take\nbefore the server watchdog stops the server with the message,\nA single server tick took 60.00 seconds (should be max 0.05);\nConsidering it to be crashed, server will forcibly shutdown.",
+            "env_variable": "MAX_TICK_TIME",
+            "default_value": "60000",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:-1",
+            "field_type": "text"
+        },
+        {
+            "name": "Operators / Administrators",
+            "description": "A list of player names who should be considered operators. Comma-separated player names.",
+            "env_variable": "OPS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Whitelist",
+            "description": "A list of player names who are allowed to play on the server. Comma-separated player names.",
+            "env_variable": "WHITELIST",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Timezone",
+            "description": "Container timezone.",
+            "env_variable": "TZ",
+            "default_value": "Etc/UTC",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:100",
+            "field_type": "text"
+        },
+        {
+            "name": "Java heap (MiB)",
+            "description": "Set below the server memory limit to leave native JVM headroom.",
+            "env_variable": "JAVA_HEAP_MB",
+            "default_value": "3072",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|integer|min:256",
+            "field_type": "text"
+        },
+        {
+            "name": "CurseForge API key",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "CF_API_KEY",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "CurseForge page URL",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "CF_PAGE_URL",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Modrinth modpack",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "MODRINTH_MODPACK",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Custom server JAR",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "CUSTOM_SERVER",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "FTB modpack ID",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "FTB_MODPACK_ID",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "FTB modpack version ID",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "FTB_MODPACK_VERSION_ID",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Forge version",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "FORGE_VERSION",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "NeoForge version",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "NEOFORGE_VERSION",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "Fabric loader version",
+            "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
+            "env_variable": "FABRIC_LOADER_VERSION",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:2048",
+            "field_type": "text"
+        },
+        {
+            "name": "RCON password",
+            "description": "Admin-only. Set a strong unique password if enabling RCON.",
+            "env_variable": "RCON_PASSWORD",
+            "default_value": "",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "nullable|string|max:128",
+            "field_type": "text"
+        }
+    ]
+}

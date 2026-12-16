@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+cd /home/container
+export SERVER_PORT="${SERVER_PORT:-25565}"
+export MEMORY="${JAVA_HEAP_MB:-3072}M"
+export ENABLE_RCON="${ENABLE_RCON:-FALSE}"
+if [[ "$ENABLE_RCON" == TRUE && -z "${RCON_PASSWORD:-}" ]]; then
+  echo 'Set an RCON password before enabling RCON.' >&2
+  exit 1
+fi
+# Empty optional variables should not override image defaults.
+for key in CF_API_KEY CF_PAGE_URL MODRINTH_MODPACK CUSTOM_SERVER FTB_MODPACK_ID FTB_MODPACK_VERSION_ID FORGE_VERSION NEOFORGE_VERSION FABRIC_LOADER_VERSION RCON_PASSWORD; do
+  [[ -n "${!key:-}" ]] || unset "$key"
+done
+exec /start
