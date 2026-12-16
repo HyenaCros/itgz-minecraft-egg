@@ -5,7 +5,7 @@
         "update_url": null
     },
     "exported_at": "2026-12-16T18:17:04.887987+00:00",
-    "name": "Minecraft Java (itzg / TrueNAS)",
+    "name": "Minecraft Java (Hyena Version)",
     "author": "admin@example.com",
     "description": "Minecraft Java using itzg startup scripts and TrueNAS-derived configuration. Requires companion custom image.",
     "features": [
@@ -13,11 +13,7 @@
         "pid_limit"
     ],
     "docker_images": {
-        "Java 8": "ghcr.io/your-namespace/ptero-itzg-minecraft:java8",
-        "Java 11": "ghcr.io/your-namespace/ptero-itzg-minecraft:java11",
-        "Java 17": "ghcr.io/your-namespace/ptero-itzg-minecraft:java17",
-        "Java 21": "ghcr.io/your-namespace/ptero-itzg-minecraft:java21",
-        "Java 25": "ghcr.io/your-namespace/ptero-itzg-minecraft:java25"
+        "Java 25": "ghcr.io/hyenacros/ptero-itzg-minecraft:java25"
     },
     "file_denylist": [],
     "startup": "/usr/local/bin/ptero-start",
@@ -159,7 +155,7 @@
             "name": "Max World Size",
             "description": "The maximum possible size in blocks, expressed as a radius.",
             "env_variable": "MAX_WORLD_SIZE",
-            "default_value": "10000",
+            "default_value": "100000",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|integer|min:1",
@@ -269,7 +265,7 @@
             "name": "Allow Flight",
             "description": "Allows users to use flight on your server while in Survival mode,\nif they have a mod that provides flight installed.",
             "env_variable": "ALLOW_FLIGHT",
-            "default_value": "FALSE",
+            "default_value": "TRUE",
             "user_viewable": true,
             "user_editable": true,
             "rules": "required|in:TRUE,FALSE",
@@ -336,6 +332,26 @@
             "field_type": "text"
         },
         {
+          "name": "Use Aikar Flags",
+          "description": "Enable or disable the use of Aikar JVM flags.",
+          "env_variable": "USE_AIKAR_FLAGS",
+          "default_value": "FALSE",
+          "user_viewable": true,
+          "user_editable": true,
+          "rules": "required|in:TRUE,FALSE",
+          "field_type": "text"
+        },
+        {
+          "name": "Use MeowIce Flags",
+          "description": "Enable or disable the use of MeowIce JVM flags.",
+          "env_variable": "USE_MEOWICE_GRAALVM_FLAGS",
+          "default_value": "FALSE",
+          "user_viewable": true,
+          "user_editable": true,
+          "rules": "required|in:TRUE,FALSE",
+          "field_type": "text"
+        },
+        {
             "name": "Java heap (MiB)",
             "description": "Set below the server memory limit to leave native JVM headroom.",
             "env_variable": "JAVA_HEAP_MB",
@@ -349,10 +365,10 @@
             "name": "CurseForge API key",
             "description": "Optional itzg server-type-specific setting. Leave blank unless needed.",
             "env_variable": "CF_API_KEY",
-            "default_value": "",
+            "default_value": "$2a$10$hrTjBzXJJtn3gU2w7pTTXuL4qSaA4F4dScLAng2ushsTxQVuOrRh6",
             "user_viewable": false,
             "user_editable": false,
-            "rules": "nullable|string|max:2048",
+            "rules": "required|string|max:2048",
             "field_type": "text"
         },
         {
